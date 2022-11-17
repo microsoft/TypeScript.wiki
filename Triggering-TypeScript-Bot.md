@@ -17,6 +17,9 @@ The currently recognized commands are:
 * [`cherry-pick this to branchname`](https://typescript.visualstudio.com/TypeScript/_build?definitionId=30) - This launches a task to squash the commits from the PR and then open a new PR that cherry-picks the change into branch `branchname`. This takes about 5 minutes as the build agent needs to clone the input PR. The bot should reply if something goes wrong, or otherwise once the new PR is open.
 * [`cherry-pick this to branchname and LKG`](https://typescript.visualstudio.com/TypeScript/_build?definitionId=30) - Same as above, but an LKG commit will be added onto the PR after the squashed cherry-pick commit.
 * `run repros` - Triggers inline code repro workflow
+* `test top100` - This runs the top 100 repos on GitHub against the PR and provides a curated result of any differences between the main and the current PR branch.
+* `user test tsserver` - This runs the `user` suite (tsserver) against the PR. If it fails and the results from main and current branch are different, it produces a curated result. 
+* `test tsserver top100` -  This runs the top 100 repos (tsserver) on GitHub against the PR and provides a curated result of any differences between main and the current PR branch.
 
 In addition, there are a small suite of commands which work in _any_ comment and relate to release management.
 You can see how these are typically used in our documented [comment command sequence](https://github.com/microsoft/TypeScript/wiki/TypeScript's-Release-Process#the-comment-command-sequence):
