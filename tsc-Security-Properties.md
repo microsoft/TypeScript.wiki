@@ -28,6 +28,8 @@ The TypeScript compiler (`tsc`) is a **build tool**, not a sandbox. It transform
 
 The TypeScript Language Service (LS) only executes in the context of a [trusted workspace (VS Code)](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust) or [trusted folder (VS)](https://learn.microsoft.com/en-us/visualstudio/ide/trust-settings?view=visualstudio). Similar to tsc, there are no guaranteed resource caps in the LS, and "hangs" may occur in the presence of adversarial inputs.
 
+The language service can produce code through features like completions, rename, and quick fixes. The output of these is assumed to be trusted, as it is drawn from the trusted workspace. Any bugs which result in invalid code being generated are regular TypeScript bugs that should be reported on the issue tracker.
+
 ## Summary
 
 | Property | Guaranteed? |
